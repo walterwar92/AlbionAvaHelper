@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── User Accounts (future) ────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String?  @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  settings  UserSettings?
+  friends   Friendship[]  @relation("UserFriends")
+  friendOf  Friendship[]  @relation("FriendOf")
+  builds    PlayerBuild[]
+}
+
+model UserSettings {
+  id             String  @id @default(cuid())
+  userId         String  @unique
+  overlayOpacity Float   @default(0.85)
+  overlayScale   Float   @default(1.0)
+  accentColor    String  @default("#4FC3F7")
+  theme          String  @default("dark")
+  compactMode    Boolean @default(false)
+  hotkeys        Json    @default("{}")
+  widgetPositions Json   @default("{}")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Friendship {
+  id        String   @id @default(cuid())
+  userId    String
+  friendId  String
+  status    String   @default("pending") // pending, accepted, blocked
+  createdAt DateTime @default(now())
+
+  user   User @relation("UserFriends", fields: [userId], references: [id], onDelete: Cascade)
+  friend User @relation("FriendOf", fields: [friendId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, friendId])
+}
+
+// ─── Game Data ─────────────────────────────────────────────────────────
+
+model PlayerBuild {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  weapon    String
+  helmet    String?
+  armor     String?
+  boots     String?
+  cape      String?
+  food      String?
+  potion    String?
+  abilities Json     // { Q: abilityId, W: abilityId, ... }
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ─── Session History (analytics) ───────────────────────────────────────
+
+model DungeonSession {
+  id         String   @id @default(cuid())
+  roomCode   String
+  startedAt  DateTime @default(now())
+  endedAt    DateTime?
+  memberIds  String[] // array of user IDs
+  eventCount Int      @default(0)
+}

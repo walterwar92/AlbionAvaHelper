@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.env
+*.log
+
+# Electron
+packages/overlay/out/
+
+# Sniffer build
+packages/sniffer/bin/
+packages/sniffer/obj/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Prisma
+packages/server/prisma/migrations/

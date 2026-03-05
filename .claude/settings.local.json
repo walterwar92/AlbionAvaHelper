@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --version)",
+      "Bash(npx electron-vite build)",
+      "Bash(dotnet --version)",
+      "Bash(dotnet publish -c Release -r win-x64 --self-contained -o bin)",
+      "Bash(dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o bin)",
+      "Bash(dotnet build packages/sniffer/AlbionSniffer.csproj)",
+      "Bash(git clone https://github.com/broderickhyman/ao-bin-dumps data/raw)",
+      "Bash(node -e \":*)",
+      "Bash(npm run parse-ao-dumps)",
+      "Bash(dotnet build)",
+      "Bash(taskkill /PID 44680 /F)",
+      "Bash(taskkill.exe -PID 44680 -F)",
+      "Bash(dotnet build -c Release)",
+      "Bash(npm install uiohook-napi)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(npm ls tesseract.js)",
+      "Bash(npm install tesseract.js@5)",
+      "Bash(node -e \"require\\(''tesseract.js''\\); console.log\\(''tesseract.js loaded OK''\\)\")",
+      "Bash(npx tsc)"
+    ]
+  }
+}

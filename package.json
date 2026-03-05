@@ -1,0 +1,31 @@
+{
+  "name": "albion-dungeon-hud",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Team overlay HUD for Albion Online dungeon clearing — real-time cooldown tracking & synchronization",
+  "workspaces": [
+    "packages/overlay",
+    "packages/server"
+  ],
+  "scripts": {
+    "dev:overlay": "npm run dev --workspace=packages/overlay",
+    "dev:server": "npm run dev --workspace=packages/server",
+    "build:overlay": "npm run build --workspace=packages/overlay",
+    "build:server": "npm run build --workspace=packages/server",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:overlay\"",
+    "parse-ao-dumps": "ts-node scripts/parse-ao-dumps.ts",
+    "lint": "eslint packages/*/src --ext .ts,.tsx",
+    "format": "prettier --write \"packages/*/src/**/*.{ts,tsx,json}\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

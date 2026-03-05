@@ -1,0 +1,32 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "packages", "packages", "{809F86A1-1C4C-B159-0CD4-DF9D33D876CE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "sniffer", "sniffer", "{BD23CA9D-DCD4-0A71-B362-0E99F3078CE4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlbionSniffer", "packages\sniffer\AlbionSniffer.csproj", "{56D7A39F-33E4-E937-D807-3E03CFDB88DE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{56D7A39F-33E4-E937-D807-3E03CFDB88DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{56D7A39F-33E4-E937-D807-3E03CFDB88DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{56D7A39F-33E4-E937-D807-3E03CFDB88DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{56D7A39F-33E4-E937-D807-3E03CFDB88DE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{BD23CA9D-DCD4-0A71-B362-0E99F3078CE4} = {809F86A1-1C4C-B159-0CD4-DF9D33D876CE}
+		{56D7A39F-33E4-E937-D807-3E03CFDB88DE} = {BD23CA9D-DCD4-0A71-B362-0E99F3078CE4}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {94AD66D4-BBD2-4258-BB8A-9725C1AFDD85}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "description": "Albion Online ability database — cooldowns and metadata",
+    "version": "0.1.0",
+    "note": "This is a sample. Full data should be parsed from ao-bin-dumps."
+  },
+  "abilities": {
+    "SPELL_HOLY_HEAL": {
+      "name": "Holy Heal",
+      "category": "weapon_q",
+      "baseCooldownMs": 15000,
+      "icon": "holy_heal.png",
+      "weapons": ["T4_MAIN_HOLYSTAFF", "T5_MAIN_HOLYSTAFF"]
+    },
+    "SPELL_HOLY_FLASH_HEAL": {
+      "name": "Flash Heal",
+      "category": "weapon_q",
+      "baseCooldownMs": 3000,
+      "icon": "flash_heal.png",
+      "weapons": ["T4_MAIN_HOLYSTAFF"]
+    },
+    "SPELL_HOLY_BEAM": {
+      "name": "Holy Beam",
+      "category": "weapon_e",
+      "baseCooldownMs": 20000,
+      "icon": "holy_beam.png",
+      "weapons": ["T4_MAIN_HOLYSTAFF"]
+    },
+    "SPELL_ARCANE_PURGE": {
+      "name": "Arcane Purge",
+      "category": "weapon_q",
+      "baseCooldownMs": 8000,
+      "icon": "arcane_purge.png",
+      "weapons": ["T4_MAIN_ARCANESTAFF"]
+    },
+    "SPELL_SWORD_HEROIC_STRIKE": {
+      "name": "Heroic Strike",
+      "category": "weapon_q",
+      "baseCooldownMs": 3000,
+      "icon": "heroic_strike.png",
+      "weapons": ["T4_MAIN_SWORD"]
+    },
+    "SPELL_HELMET_GUARDIAN": {
+      "name": "Guardian Helmet",
+      "category": "helmet",
+      "baseCooldownMs": 30000,
+      "icon": "guardian_helmet.png",
+      "weapons": []
+    },
+    "SPELL_ARMOR_CLERIC_ROBE": {
+      "name": "Everlasting Spirit",
+      "category": "armor",
+      "baseCooldownMs": 40000,
+      "icon": "cleric_robe.png",
+      "weapons": []
+    },
+    "SPELL_BOOTS_SOLDIER": {
+      "name": "Wanderlust",
+      "category": "boots",
+      "baseCooldownMs": 30000,
+      "icon": "soldier_boots.png",
+      "weapons": []
+    }
+  }
+}
